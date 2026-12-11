@@ -1,0 +1,263 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Le'kerzz — Rasa Enak Topping Melimpah</title>
+  <meta name="description" content="Le'kerzz Mojosongo Solo — Rasa Enak Topping Melimpah. Tersedia menu Tanpa Pisang, Pakai Pisang, Paket Box 5 Pcs, dan Serba Telur. Pesan mudah via WhatsApp." />
+
+  <!-- Google Fonts: Fredoka & Plus Jakarta Sans -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Plus+Jakarta+Sans:wght@500;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- TOP WAVE / STRIP -->
+  <div class="top-accent-strip"></div>
+
+  <!-- NAVBAR -->
+  <header class="navbar">
+    <div class="container nav-inner">
+      <a href="#beranda" class="brand-wrap">
+        <img src="images/logo-lekerzz.jpg" alt="Logo Le'kerzz" class="nav-logo" />
+        <div class="brand-titles">
+          <span class="brand-name">Le'kerzz</span>
+          <span class="brand-sub">Rasa Enak Topping Melimpah</span>
+        </div>
+      </a>
+
+      <nav class="nav-links" id="navLinks">
+        <a href="#menu">Daftar Menu</a>
+        <a href="#paket">Paket Hemat</a>
+        <a href="#telur">Serba Telur</a>
+        <a href="#outlet">Lokasi Outlet</a>
+        <button class="btn-wa btn-sm open-order-modal">Pesan via WhatsApp</button>
+      </nav>
+
+      <button class="hamburger" id="hamburgerBtn" aria-label="Buka Menu">
+        <span></span><span></span><span></span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <!-- HERO SECTION -->
+    <section id="beranda" class="hero-section">
+      <div class="container hero-grid">
+        <div class="hero-content">
+          <div class="pill-badge">JAJANAN LEKER KEKINIAN MOJOSONGO SOLO</div>
+          <h1>Rasa Enak<br/><span>Topping Melimpah!</span></h1>
+          <p class="hero-desc">
+            Kriuk renyah kulit leker berpadu dengan isian manis maupun gurih yang super royal. Mulai dari <strong>Rp 2.000</strong> aja, siap nemenin ngemil santai sampai traktiran rame-rame!
+          </p>
+          <div class="hero-cta">
+            <a href="#menu" class="btn-primary">Eksplor Menu &darr;</a>
+            <button class="btn-wa open-order-modal">Chat &amp; Pesan WhatsApp</button>
+          </div>
+          <div class="hero-stats">
+            <div class="stat-item">
+              <strong>75+</strong>
+              <span>Varian Rasa</span>
+            </div>
+            <div class="stat-item">
+              <strong>Mulai 2K</strong>
+              <span>Harga Ramah</span>
+            </div>
+            <div class="stat-item">
+              <strong>Free Kardus</strong>
+              <span>Paket 5 Pcs</span>
+            </div>
+          </div>
+        </div>
+
+        <div class="hero-visual">
+          <div class="hero-card">
+            <span class="floating-badge">BEST SELLER!</span>
+            <img src="images/kue-leker.jpg" alt="Kue Leker Coklat Keju Le'kerzz" class="hero-main-img" />
+            <div class="hero-card-caption">
+              <div class="caption-brand">
+                <img src="images/logo-lekerzz.jpg" alt="Logo Le'kerzz" class="caption-logo" />
+                <div>
+                  <strong>Le'kerzz Signature</strong>
+                  <span>Leker Crispy Coklat Keju Lumer</span>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE MENU SECTION (SPA TABS + SEARCH) -->
+    <section id="menu" class="menu-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag">PILIHAN LENGKAP</span>
+          <h2>Daftar Menu Le'kerzz</h2>
+          <p>Klik menu pilihanmu untuk langsung mengirim format order otomatis ke <strong>WhatsApp Le'kerzz</strong>.</p>
+        </div>
+
+        <!-- SPA Category Tabs & Quick Search -->
+        <div class="menu-controls">
+          <div class="category-tabs" id="categoryTabs">
+            <button class="tab-btn active" data-cat="tanpa-pisang">Tanpa Pisang (1–3 Toping)</button>
+            <button class="tab-btn" data-cat="pakai-pisang">Pakai Pisang (2–3 Toping)</button>
+            <button class="tab-btn" data-cat="serba-telur">Serba Telur (Gurih)</button>
+            <button class="tab-btn" data-cat="paket-box">Paket Box (Isi 5 Pcs)</button>
+          </div>
+          <div class="search-box">
+            <input type="text" id="menuSearch" placeholder="Cari rasa (misal: Nutella, Keju, Oreo, Pisang)..." />
+          </div>
+        </div>
+
+        <!-- Dynamic Sub-filter for Topping Count -->
+        <div class="sub-filter-bar" id="subFilterBar">
+          <button class="sub-pill active" data-sub="all">Semua</button>
+          <button class="sub-pill" data-sub="1 toping">1 Toping</button>
+          <button class="sub-pill" data-sub="2 toping">2 Toping</button>
+          <button class="sub-pill" data-sub="3 toping">3 Toping</button>
+        </div>
+
+        <!-- Menu Cards Container -->
+        <div class="menu-grid" id="menuGrid"></div>
+      </div>
+    </section>
+
+    <!-- PAKET HEMAT SECTION (HIGHLIGHT CARDS) -->
+    <section id="paket" class="paket-section">
+      <div class="container">
+        <div class="section-header">
+          <span class="section-tag tag-gold">FREE KARDUS SETIAP PAKET</span>
+          <h2>Paket Hemat Isi 5 Leker</h2>
+          <p>Cocok buat kumpul bareng teman, keluarga, atau stok camilan di rumah!</p>
+        </div>
+        <div class="paket-grid" id="paketGrid"></div>
+      </div>
+    </section>
+
+    <!-- SERBA TELUR BANNER SECTION -->
+    <section id="telur" class="telur-section">
+      <div class="container telur-grid">
+        <div class="telur-visual">
+          <img src="images/leker-illustration.svg" alt="Ilustrasi Leker Lipat Le'kerzz" />
+        </div>
+        <div class="telur-content">
+          <span class="section-tag">TIM ASIN &amp; GURIH</span>
+          <h2>Menu Serba Telur</h2>
+          <p>Nggak cuma yang manis-manis, Le'kerzz juga punya varian leker telur gurih dengan isian keju dan sosis yang bikin kenyang!</p>
+          <div class="telur-list" id="telurHighlightList"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- OUTLET & SOCIAL SECTION -->
+    <section id="outlet" class="outlet-section">
+      <div class="container">
+        <div class="outlet-card-wrap">
+          <div class="outlet-info">
+            <span class="section-tag">MAMPIR LANGSUNG</span>
+            <h2>Lokasi Outlet Le'kerzz</h2>
+            <p>Kunjungi stand outlet kami di kawasan Mojosongo, Solo (cari papan &amp; gerobak kuning <strong>Le'kerzz — HOP!! ADA DISINI</strong>) atau pesan lebih cepat langsung lewat WhatsApp.</p>
+            <div class="outlet-actions">
+              <a href="https://maps.app.goo.gl/8KYjjHWRuT52FXz98" target="_blank" rel="noopener" class="btn-primary">
+                Buka Lokasi di Google Maps &rarr;
+              </a>
+              <button class="btn-wa open-order-modal">Hubungi &amp; Pesan WhatsApp</button>
+            </div>
+
+            <div class="social-box">
+              <h3>Hubungi &amp; Ikuti Kami</h3>
+              <p>Pemesanan cepat via WhatsApp dan update varian baru di media sosial resmi kami:</p>
+              <a href="https://wa.me/6285229899245?text=Halo%20Le'kerzz%20Mojosongo!%20Saya%20mau%20tanya%20menu%20%26%20pesan%20leker%20kak." target="_blank" rel="noopener" class="social-link-card wa-card">
+                <strong>WhatsApp Order</strong>
+                <span>Chat Langsung via WhatsApp</span>
+              </a>
+              <a href="https://instagram.com/lekerzz.mojosongo" target="_blank" rel="noopener" class="social-link-card">
+                <strong>Instagram</strong>
+                <span>instagram.com/lekerzz.mojosongo</span>
+              </a>
+              <a href="https://tiktok.com/@lekerzzmojosongo" target="_blank" rel="noopener" class="social-link-card">
+                <strong>TikTok</strong>
+                <span>tiktok.com/@lekerzzmojosongo</span>
+              </a>
+            </div>
+          </div>
+
+          <div class="outlet-photo-card">
+            <span class="stand-badge">DOKUMENTASI OUTLET</span>
+            <img src="images/outlet-stand.jpg" alt="Dokumentasi Stand Gerobak Kuning Le'kerzz Mojosongo" class="outlet-stand-img" />
+            <div class="outlet-photo-caption">
+              <strong>Stand Resmi Le'kerzz Mojosongo</strong>
+              <span>Tersedia Dine-in / Takeaway &bull; Mojosongo, Surakarta</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div class="footer-brand">
+        <img src="images/logo-lekerzz.jpg" alt="Logo Le'kerzz" class="footer-logo" />
+        <div>
+          <strong>Le'kerzz</strong>
+          <p>Rasa Enak Topping Melimpah &bull; Mojosongo, Solo</p>
+        </div>
+      </div>
+      <div class="footer-links">
+        <a href="https://wa.me/6285229899245" target="_blank" rel="noopener">WhatsApp</a>
+        <a href="https://instagram.com/lekerzz.mojosongo" target="_blank" rel="noopener">Instagram</a>
+        <a href="https://tiktok.com/@lekerzzmojosongo" target="_blank" rel="noopener">TikTok</a>
+        <a href="https://maps.app.goo.gl/8KYjjHWRuT52FXz98" target="_blank" rel="noopener">Google Maps</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- ORDER MODAL (WHATSAPP) -->
+  <div class="modal-overlay" id="orderModal" aria-hidden="true">
+    <div class="modal-box">
+      <button class="modal-close" id="closeModalBtn" aria-label="Tutup">&times;</button>
+      <div class="modal-header-brand">
+        <img src="images/logo-lekerzz.jpg" alt="Logo Le'kerzz" />
+        <div>
+          <h3>Pesan via WhatsApp</h3>
+          <span>Le'kerzz Mojosongo Solo</span>
+        </div>
+      </div>
+      <p class="modal-desc">Isi detail pesananmu di bawah. Klik tombol untuk langsung membuka chat <strong>WhatsApp Le'kerzz</strong> dengan format pesanan otomatis.</p>
+
+      <form id="waOrderForm">
+        <label>
+          Nama Pemesan
+          <input type="text" id="custName" placeholder="Contoh: Dimas" required />
+        </label>
+
+        <label>
+          Menu / Paket Pilihan
+          <select id="menuSelect"></select>
+        </label>
+
+        <label>
+          Jumlah Pesanan
+          <input type="number" id="qtyInput" value="1" min="1" max="100" required />
+        </label>
+
+        <label>
+          Catatan Tambahan (Opsional)
+          <input type="text" id="noteInput" placeholder="Contoh: Garing ya kak, ambil jam 4 sore" />
+        </label>
+
+        <button type="submit" class="btn-wa btn-full">Kirim Pesanan ke WhatsApp &rarr;</button>
+      </form>
+      <p id="copyStatus" class="copy-status"></p>
+    </div>
+  </div>
+
+  <script src="script.js"></script>
+</body>
+</html>
